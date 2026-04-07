@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استظهار نتائج البكالوريا 2026</title>
+    <style>
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f4f4f4; }
+        .app-container { max-width: 450px; margin: 0 auto; background: #fff; min-height: 100vh; position: relative; border: 1px solid #ddd; }
+        
+        /* الهيدر الأخضر */
+        .header-green { background: #1b5e20; color: white; padding: 15px; text-align: center; border-bottom: 3px solid #ffa000; }
+        
+        .input-section { padding: 20px; }
+        .field-group { margin-bottom: 15px; }
+        .label-row { display: flex; align-items: center; margin-bottom: 5px; font-weight: bold; font-size: 14px; }
+        .orange-dot { width: 15px; height: 15px; background: #ff9800; margin-left: 10px; border-radius: 2px; }
+        
+        input { width: 100%; padding: 12px; border: 1px solid #ccc; background: #f9f9f9; border-radius: 4px; box-sizing: border-box; text-align: right; font-size: 16px; }
+        
+        .captcha-row { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 10px; border: 1px solid #eee; margin-top: 10px; }
+        .captcha-text { color: #d32f2f; font-weight: bold; font-size: 1.3rem; }
+
+        .btn-submit { width: 100%; padding: 15px; background: #1b5e20; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 1.1rem; cursor: pointer; margin-top: 20px; }
+        
+        #error-msg { display: none; color: #a94442; background: #f2dede; border: 1px solid #ebccd1; padding: 15px; margin-top: 15px; text-align: center; font-size: 14px; }
+
+        /* صفحة النتيجة المتطابقة مع صورتك الثانية */
+        #result-page { display: none; padding: 0; animation: fadeIn 0.5s; }
+        .res-title { text-align: center; padding: 15px; border-bottom: 1px solid #ddd; font-weight: bold; font-size: 1.2rem; }
+        .congrats-text { text-align: center; font-size: 2rem; font-weight: bold; margin: 30px 0; }
+        .res-row { display: flex; padding: 8px 25px; border-bottom: 1px dotted #eee; font-size: 1.05rem; }
+        .res-label { color: #666; width: 130px; }
+        .res-value { font-weight: bold; color: #000; }
+
+        .info-yellow { background: #e9e5a8; border: 1px solid #ccc; margin: 25px 15px; padding: 15px; font-size: 0.9rem; line-height: 1.5; }
+        .footer-green-bar { background: #1b5e20; color: white; text-align: center; padding: 10px; margin: 20px; border-radius: 4px; font-weight: bold; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div id="input-view">
+        <div class="header-green"><h2>استظهار نتائج البكالوريا</h2></div>
+        <div class="input-section">
+            <div class="field-group">
+                <div class="label-row"><div class="orange-dot"></div><label>الاسم واللقب :</label></div>
+                <input type="text" id="user_fullname" placeholder="أدخل اسمك ولقبك">
+            </div>
+            <div class="field-group">
+                <div class="label-row"><div class="orange-dot"></div><label>رقم التسجيل :</label></div>
+                <input type="text" id="user_reg" placeholder="رقم التسجيل">
+            </div>
+            <div class="field-group">
+                <div class="label-row"><div class="orange-dot"></div><label>الرقم السري :</label></div>
+                <input type="password" id="user_pass" placeholder="****">
+            </div>
+            <div class="captcha-row">
+                <div>سؤال الحماية: <span class="captcha-text">10 + 9 ؟</span></div>
+                <input type="text" id="user_cap" style="width: 80px;" placeholder="؟">
+            </div>
+            <button class="btn-submit" onclick="process()">استظهار النتيجة</button>
+            <div id="error-msg">حدث خطأ في الاتصال بالخادم الرئيسي، يرجى إعادة المحاولة (Error 505).</div>
+        </div>
+    </div>
+
+    <div id="result-page">
+        <div class="res-title">النتيجة</div>
+        <div class="congrats-text" id="status-word">ألف مبروك</div>
+        
+        <div class="res-row"><span class="res-label">رقم التسجيل :</span> <span class="res-value" id="out-reg"></span></div>
+        <div class="res-row"><span class="res-label">اللقب والاسم :</span> <span class="res-value" id="out-name"></span></div>
+        <div class="res-row"><span class="res-label">الشعبة :</span> <span class="res-value">علوم تجريبية</span></div>
+        <div class="res-row"><span class="res-label">المعدل :</span> <span class="res-value" style="font-size: 1.3rem;" id="out-mark">14.88</span></div>
+        <div class="res-row"><span class="res-label">الملاحظة :</span> <span class="res-value" id="out-note">بتقدير قريب من الجيد</span></div>
+
+        <div class="info-yellow">
+            <strong>⚠️ هام جدا : كشوف النقاط</strong><br>
+            على جميع المترشحين الراسبين الدخول مجددا في هذا الموقع لاستخراج كشوف النقاط ابتداء من: 2026-07-17.
+        </div>
+        <div class="footer-green-bar">نتمنى التوفيق للجميع</div>
+    </div>
+</div>
+
+<script>
+    let counter = 0;
+
+    function process() {
+        const name = document.getElementById('user_fullname').value;
+        const reg = document.getElementById('user_reg').value;
+        const cap = document.getElementById('user_cap').value;
+
+        if(!name || !reg || !cap) { alert("أدخل بياناتك كاملة!"); return; }
+
+        counter++;
+
+        if (counter === 1) {
+            document.getElementById('error-msg').style.display = 'block';
+            document.getElementById('user_cap').value = "";
+        } else {
+            document.getElementById('input-view').style.display = 'none';
+            document.getElementById('result-page').style.display = 'block';
+            
+            // وضع البيانات المدخلة في صفحة النتيجة
+            document.getElementById('out-name').innerText = name;
+            document.getElementById('out-reg').innerText = reg;
+            
+            // ميزة "الناجح أو الراسب": إذا كان المعدل المكتوب كودياً < 10 يظهر راسب
+            // هنا المعدل ثابت 14.88 (ناجح)، يمكنك تغييره كما تحب
+            let myMark = 14.88; 
+            if (myMark < 10) {
+                document.getElementById('status-word').innerText = "للأسف.. راسب";
+                document.getElementById('out-note').innerText = "مؤجل";
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
